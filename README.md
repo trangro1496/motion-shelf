@@ -35,3 +35,4 @@ MIT
 ## More from the same maker
 - [PM Review Skills for Claude](https://github.com/trangro1496/claude-pm-skills): Claude skills that review PRDs, specs, screens and A/B tests.
 - [Two Ways Shorts](https://github.com/trangro1496/two-ways-shorts): a Claude skill + Remotion template for faceless split-screen Shorts.
+- [Landing Page Audit](https://github.com/trangro1496/landing-page-audit): a one-file audit for landing pages before you run ads.
