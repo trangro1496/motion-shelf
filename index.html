@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motion Shelf</title>
+<meta name="claude:search" content="Motion Shelf is a library of 172 small UI motion effects for websites and apps (app screen transitions, 50 UX laws and 40 common vibe-code mistakes, shown as before-and-after comparisons, AI interfaces, controls, cursor effects, backgrounds, galleries, buttons, toggles, loaders and more), each live to play with and ready to copy as HTML, CSS and JavaScript. It also has an MCP server so AI coding agents can search and add effects, a pricing table with Free, Pro and Custom plans, and an FAQ. Dark, glowing product landing page in the style of a developer tool or component library.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Inter+Tight:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#07080f;--bg2:#0d0f1c;--card:#121427;--line:#22253d;--ink:#eef0fb;--mute:#9a9db8;--blue:#3b4bff;--blue2:#7d88ff;--hot:#ff5a36;--cyan:#5ee7ff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+h1,h2{font-family:"Inter Tight",Inter,system-ui;font-weight:800;letter-spacing:-.03em;line-height:1.02;margin:0}
+h2{font-size:clamp(34px,5vw,52px)}
+.kick{color:var(--blue2);font-weight:600;font-size:15px;margin:0 0 12px}
+.sub{color:var(--mute);font-size:18px;max-width:600px;margin:16px 0 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 22px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink);font:600 15px Inter,system-ui;text-decoration:none;cursor:pointer;transition:transform .25s cubic-bezier(.3,1.6,.5,1),background .2s,border-color .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);border-color:#3a3e63}
+.btn:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--blue2);outline-offset:2px}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 10px 30px rgba(59,75,255,.35)}
+.btn.pri:hover{box-shadow:0 14px 40px rgba(59,75,255,.55)}
+
+nav.top{position:sticky;top:0;z-index:20;background:rgba(7,8,15,.7);backdrop-filter:blur(14px) saturate(160%);-webkit-backdrop-filter:blur(14px) saturate(160%);border-bottom:1px solid rgba(255,255,255,.06)}
+nav.top .wrap{display:flex;align-items:center;gap:22px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font:800 18px "Inter Tight",Inter;text-decoration:none}
+.logo i{width:26px;height:26px;border-radius:8px;background:conic-gradient(from var(--lg),var(--blue),var(--cyan),var(--hot),var(--blue));animation:lgspin 6s linear infinite}
+@property --lg{syntax:'<angle>';initial-value:0deg;inherits:false}
+@keyframes lgspin{to{--lg:360deg}}
+nav.top .links{display:flex;gap:22px;margin-left:auto;font-size:15px;color:var(--mute)}
+nav.top .links a{text-decoration:none;transition:color .2s}nav.top .links a:hover{color:var(--ink)}
+nav.top .btn{height:40px;padding:0 16px;font-size:14px}
+@media(max-width:760px){nav.top .links{display:none}nav.top .btn{margin-left:auto}}
+
+.hero{position:relative;overflow:hidden;padding:84px 0 90px;isolation:isolate;--mx:50%;--my:30%}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(500px circle at var(--mx) var(--my),rgba(125,136,255,.16),transparent 60%);pointer-events:none}
+.blob{position:absolute;z-index:-2;border-radius:50%;filter:blur(80px);opacity:.55;animation:drift 16s ease-in-out infinite alternate}
+.blob.b1{width:520px;height:520px;background:var(--blue);left:-140px;top:-160px}
+.blob.b2{width:420px;height:420px;background:var(--hot);right:-120px;top:40px;opacity:.35;animation-duration:19s}
+.blob.b3{width:380px;height:380px;background:var(--cyan);left:40%;bottom:-260px;opacity:.25;animation-duration:22s}
+@keyframes drift{to{transform:translate(80px,60px) scale(1.15)}}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:48px;align-items:center}
+@media(max-width:960px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 8px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);font-size:14px;color:var(--mute);margin-bottom:22px}
+.pill b{padding:2px 8px;border-radius:999px;background:var(--hot);color:#fff;font-size:12px}
+.hero h1{font-size:clamp(46px,7.4vw,88px)}
+.hero h1 .w,.hero h1 .glow{display:inline-block;opacity:0;transform:translateY(40px) rotate(4deg);filter:blur(10px);animation:wIn .9s cubic-bezier(.2,.9,.2,1) forwards}
+.hero h1 .glow{background:linear-gradient(90deg,var(--blue2),var(--cyan),var(--hot),var(--blue2));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:wIn .9s cubic-bezier(.2,.9,.2,1) forwards,gshift 8s linear infinite}
+@keyframes wIn{to{opacity:1;transform:none;filter:none}}
+@keyframes gshift{to{background-position:300% 0}}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.stats{display:flex;flex-wrap:wrap;gap:34px;margin-top:40px}
+.stats b{display:block;font:800 34px "Inter Tight",Inter;font-variant-numeric:tabular-nums}
+.stats span{color:var(--mute);font-size:14px}
+.hero .dots{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.scene-box{position:relative;height:540px}
+.scene{position:absolute;left:50%;top:0;width:580px;height:540px;margin-left:-290px;transform-origin:50% 0;transform-style:preserve-3d;transform:perspective(1300px) rotateY(calc(var(--hx,0)*8deg)) rotateX(calc(var(--hy,0)*-6deg));transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.scp{position:absolute;border-radius:22px;background:linear-gradient(135deg,rgba(255,255,255,.10),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.13);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 30px 60px rgba(0,0,0,.45);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);overflow:hidden;transform:translate3d(calc(var(--hx,0)*var(--hd)*-36px),calc(var(--hy,0)*var(--hd)*-30px),calc(var(--hd)*90px)) rotate(var(--hr,0deg));transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .8s,filter .8s;animation:float 7s ease-in-out infinite;opacity:0;filter:blur(12px)}
+.scene.in .scp{opacity:1;filter:none}
+.scp:nth-child(2n){animation-delay:-3.5s;animation-duration:8s}
+.scp>small{position:absolute;left:14px;top:10px;font-size:12px;color:var(--mute);z-index:1;pointer-events:none}
+.scp>div{position:relative;width:100%;height:100%;display:grid;place-items:center}
+.scp.bare{background:none;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;overflow:visible}
+.scp.bare>div{filter:drop-shadow(0 18px 30px rgba(0,0,0,.6))}
+@media(max-width:960px){.scene-box{margin-top:8px}}
+@keyframes float{50%{translate:0 -10px}}
+
+.strip{border-block:1px solid var(--line);background:var(--bg2);overflow:hidden;padding:18px 0;-webkit-mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.strip div{display:flex;gap:40px;width:max-content;animation:mq 90s linear infinite;font:700 22px "Inter Tight",Inter;color:var(--mute);white-space:nowrap}
+.strip div span:nth-child(3n+1){color:transparent;-webkit-text-stroke:1px #6e74a8}
+.strip:hover div{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+section{padding:96px 0}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px;margin-bottom:34px}
+.rv{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.9,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+.bar{position:sticky;top:64px;z-index:10;background:rgba(7,8,15,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-block:1px solid var(--line);padding:12px 0;margin-bottom:24px}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#q{flex:1 1 220px;height:44px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:16px Inter,system-ui}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;max-width:100%}
+.chips button{flex:none;height:40px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:none;color:var(--ink);font:600 14px Inter,system-ui;cursor:pointer;transition:background .2s}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.spd{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--mute)}
+.spd select{height:40px;padding:0 8px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:600 14px Inter,system-ui}
+#count{color:var(--mute);font-size:14px;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px}
+.fx{position:relative;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--bg2);transition:border-color .3s;--x:-400px;--y:-400px}
+.fx::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:2;background:radial-gradient(260px circle at var(--x) var(--y),rgba(125,136,255,.12),transparent 60%)}
+.fx:hover{border-color:#353a63}
+.stage{position:relative;height:200px;display:grid;place-items:center;background:var(--card);overflow:hidden;padding:16px}
+.meta{padding:14px 16px 6px}
+.meta h3{margin:0;font:700 17px Inter,system-ui}
+.meta p{margin:4px 0 0;color:var(--mute);font-size:14px}
+.meta .cat{font-size:13px;color:var(--blue2);font-weight:600}
+.new{margin-left:6px;padding:1px 7px;border-radius:999px;background:var(--hot);color:#fff;font-size:11px;vertical-align:1px}
+.tune{position:absolute;top:10px;right:10px;z-index:4;display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 10px;border:1px solid var(--line);border-radius:9px;background:rgba(13,15,28,.75);backdrop-filter:blur(8px);color:var(--ink);font:600 12.5px Inter,system-ui;text-decoration:none;cursor:pointer;opacity:.85;transition:opacity .2s,border-color .2s}
+.tune:hover{opacity:1;border-color:var(--blue2)}
+.tune svg{width:14px;height:14px}
+.live{flex:none;align-self:flex-start;margin-top:3px;line-height:16px;margin-left:6px;padding:1px 7px;border-radius:999px;background:#12a150;color:#fff;font-size:11px;vertical-align:1px}
+.tune em{font-style:normal;color:var(--hot)}
+.acts{position:relative;z-index:3;display:flex;gap:8px;padding:10px 16px 16px;margin-top:auto}
+.acts button{height:40px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:none;color:var(--ink);font:600 13.5px Inter,system-ui;cursor:pointer;white-space:nowrap}
+.acts button.pri{background:var(--blue);border-color:var(--blue);color:#fff}
+.acts button[data-a=view]{margin-left:auto;font-family:ui-monospace,Menlo,monospace}
+.code{display:none;border-top:1px solid var(--line);position:relative;z-index:3}
+.fx.open .code{display:block}
+.tabs{display:flex;gap:4px;padding:8px 12px 0}
+.tabs button{padding:6px 10px;border:0;border-radius:8px;background:none;color:var(--mute);font:600 13px Inter,system-ui;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--card);color:var(--ink)}
+.code pre{margin:0;padding:12px 16px 16px;max-height:260px;font:13px/1.5 ui-monospace,Menlo,monospace;white-space:pre-wrap;word-break:break-word;color:#c9cce6}
+.empty{padding:60px 0;text-align:center;color:var(--mute)}
+
+.mcp{background:var(--bg2);border-block:1px solid var(--line);position:relative;overflow:hidden}
+.mcp::before{content:"";position:absolute;width:700px;height:700px;right:-250px;top:-250px;border-radius:50%;background:var(--blue);filter:blur(140px);opacity:.18}
+.mcp .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:48px;align-items:center}
+@media(max-width:960px){.mcp .wrap{grid-template-columns:minmax(0,1fr)}}
+.tools{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:10px}
+.tools li{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.02)}
+.tools code{color:var(--cyan);font:600 14px ui-monospace,Menlo,monospace}
+.tools span{color:var(--mute);font-size:14px}
+.cmd{display:flex;align-items:center;gap:10px;margin-top:22px;padding:10px 10px 10px 14px;border:1px solid var(--line);border-radius:12px;background:#05060c;font:13.5px ui-monospace,Menlo,monospace;color:#c9cce6}
+.cmd code{flex:1}
+.cmd button{flex:none;height:36px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:none;color:var(--ink);font:600 13px Inter,system-ui;cursor:pointer}
+.term{border-radius:18px;border:1px solid #2a2e4c;background:#05060c;box-shadow:0 30px 80px rgba(0,0,0,.5),0 0 0 1px rgba(125,136,255,.08);overflow:hidden}
+.term-h{display:flex;gap:7px;padding:12px 14px;border-bottom:1px solid #1a1d33}
+.term-h i{width:11px;height:11px;border-radius:50%;background:#2a2e4c}
+.term-h i:first-child{background:#ff5f57}.term-h i:nth-child(2){background:#febc2e}.term-h i:nth-child(3){background:#28c840}
+.term-h span{margin-left:auto;color:var(--mute);font-size:12px}
+.term-b{min-height:360px;padding:18px;font:14px/1.6 ui-monospace,Menlo,monospace}
+.term-b p{margin:0 0 12px;opacity:0;transform:translateY(6px);transition:opacity .35s,transform .35s}
+.term-b p.on{opacity:1;transform:none}
+.term-b .u{color:#fff}.term-b .u::before{content:"› ";color:var(--hot)}
+.term-b .t{color:var(--cyan)}.term-b .t::before{content:"⏺ ";color:var(--blue2)}
+.term-b .r{color:var(--mute);padding-left:14px;border-left:2px solid #22253d}
+.term-b .ok{color:#7ee2a8}
+
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch}
+@media(max-width:900px){.plans{grid-template-columns:minmax(0,1fr)}}
+.plan{position:relative;display:flex;flex-direction:column;padding:28px;border-radius:22px;border:1px solid var(--line);background:var(--bg2)}
+.plan h3{margin:0;font:700 20px Inter}
+.plan .price{margin:18px 0 4px;font:800 52px/1 "Inter Tight",Inter;letter-spacing:-.03em}
+.plan .price small{font:500 16px Inter;color:var(--mute);letter-spacing:0}
+.plan .for{color:var(--mute);font-size:15px;margin:6px 0 20px}
+.plan ul{list-style:none;margin:0 0 26px;padding:0;display:grid;gap:10px;font-size:15px}
+.plan li{display:flex;gap:10px}
+.plan li::before{content:"";flex:none;width:18px;height:18px;margin-top:3px;border-radius:50%;background:var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4L18 8'/%3E%3C/svg%3E") center/12px no-repeat}
+.plan .btn{margin-top:auto;width:100%}
+.plan.pro{background:linear-gradient(180deg,#151838,#0d0f1c);border-color:transparent;box-shadow:0 30px 80px rgba(59,75,255,.18)}
+.plan.pro::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--bm),#3b4bff 0 60%,var(--cyan) 75%,var(--hot) 85%,#3b4bff 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:bmr 5s linear infinite;pointer-events:none}
+.tag{position:absolute;top:-12px;left:28px;padding:4px 12px;border-radius:999px;background:var(--hot);color:#fff;font:700 12px Inter}
+.note{color:var(--mute);font-size:13px;margin-top:16px}
+
+.faq{max-width:820px;interpolate-size:allow-keywords}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{display:flex;justify-content:space-between;gap:16px;padding:20px 0;font:600 18px Inter;cursor:pointer;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:24px;line-height:1;color:var(--blue2);transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details::details-content{height:0;overflow:clip;transition:height .35s ease,content-visibility .35s allow-discrete}
+.faq details[open]::details-content{height:auto}
+.faq p{margin:0 0 20px;color:var(--mute);max-width:680px}
+
+.end{position:relative;overflow:hidden;text-align:center;padding:110px 0;border-top:1px solid var(--line);isolation:isolate}
+.end::before{content:"";position:absolute;left:50%;top:0;width:1000px;height:1000px;margin-left:-500px;transform-origin:50% 0;background:repeating-conic-gradient(from 0deg at 50% 0%,rgba(190,212,255,.07) 0 2deg,transparent 2deg 9deg);-webkit-mask:radial-gradient(circle at 50% 0%,#000 5%,transparent 50%);mask:radial-gradient(circle at 50% 0%,#000 5%,transparent 50%);animation:rys 10s ease-in-out infinite alternate;z-index:-1}
+.end .cta{justify-content:center}
+footer{padding:30px 0 50px;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
+
+#toast{position:fixed;left:50%;bottom:24px;z-index:50;padding:12px 18px;border-radius:12px;background:#fff;color:#111;font:600 14px Inter;box-shadow:0 20px 50px rgba(0,0,0,.4);transform:translate(-50%,200%);opacity:0;visibility:hidden;transition:transform .45s cubic-bezier(.3,1.4,.5,1),opacity .3s,visibility .45s}
+#toast.on{transform:translate(-50%,0);opacity:1;visibility:visible;transition:transform .45s cubic-bezier(.3,1.4,.5,1),opacity .3s}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+</style>
+<style id="fxcss"></style>
+</head>
+<body>
+<nav class="top"><div class="wrap">
+  <a class="logo" href="#top"><i></i>Motion Shelf</a>
+  <div class="links"><a href="#library">Library</a><a href="#mcp">MCP</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></div>
+  <a class="btn pri" href="#pricing">Get Pro</a>
+</div></nav>
+
+<header class="hero" id="top">
+  <i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i><canvas class="dots" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div>
+      <span class="pill"><b>New</b> 40 vibe-code fixes, 50 UX laws</span>
+      <h1 id="h1">Motion that <span class="glow">feels right.</span></h1>
+      <p class="sub">172 small interactions for websites and apps. Play with each one, copy the code, or let your AI agent add it for you. Plain HTML, CSS and a few lines of JavaScript.</p>
+      <div class="cta"><a class="btn pri" href="#library">Browse the library</a><a class="btn" href="#mcp">Connect your AI agent</a></div>
+      <div class="stats">
+        <div><b data-to="172">0</b><span>effects</span></div>
+        <div><b data-to="0">0</b><span>dependencies</span></div>
+        <div><b data-to="0.8" data-dec="1">0</b><span>KB average size</span></div>
+      </div>
+    </div>
+    <div class="scene-box"><div class="scene" id="scene"></div></div>
+  </div>
+</header>
+
+<div class="strip" aria-hidden="true"><div id="strip"></div></div>
+
+<section id="library" style="padding-bottom:40px">
+  <div class="wrap head rv">
+    <div><p class="kick">The library</p><h2>Play first. Copy second.</h2></div>
+    <p class="sub" style="margin:0">Every card is live. Click, drag, hover and hold. Slow anything down with Speed to see how it moves.</p>
+  </div>
+  <div class="bar"><div class="wrap">
+    <input id="q" type="search" placeholder="Search, e.g. toggle, loading, swipe" aria-label="Search effects">
+    <div class="chips" id="chips" role="toolbar" aria-label="Filter by type"></div>
+    <label class="spd">Speed <select id="spd" aria-label="Animation speed"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option></select></label>
+    <span id="count"></span>
+  </div></div>
+  <div class="wrap">
+    <div class="grid" id="grid"></div>
+    <p class="empty" id="empty" hidden>Nothing matches that yet.</p>
+  </div>
+</section>
+
+<section class="mcp" id="mcp">
+  <div class="wrap">
+    <div class="rv">
+      <p class="kick">MCP server</p>
+      <h2>Tell your agent. It picks the motion.</h2>
+      <p class="sub">Connect Motion Shelf once. Claude Code, Cursor, VS Code, Windsurf or any MCP client can then search the library and paste the right effect into your project.</p>
+      <ul class="tools">
+        <li><code>search_effects</code><span>Find effects by words or category</span></li>
+        <li><code>get_effect</code><span>Get ready-to-paste HTML, CSS and JS</span></li>
+        <li><code>list_categories</code><span>See what the library covers</span></li>
+      </ul>
+      <div class="cmd"><code>git clone https://github.com/trangro1496/motion-shelf &amp;&amp; claude mcp add motion-shelf -- node "$PWD/motion-shelf/mcp/server.js"</code><button data-copy>Copy</button></div>
+      <p class="note">One file, nothing to install. Needs Node 18 or newer.</p>
+    </div>
+    <div class="term rv" aria-label="Example of an AI agent using Motion Shelf">
+      <div class="term-h"><i></i><i></i><i></i><span>Claude Code</span></div>
+      <div class="term-b" id="term"></div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <div class="head rv"><div><p class="kick">Pricing</p><h2>Free to start. Pro when you ship.</h2></div></div>
+    <div class="plans">
+      <div class="plan rv">
+        <h3>Free</h3>
+        <div class="price">$0</div>
+        <p class="for">For side projects and learning.</p>
+        <ul><li>All 172 effects, live and copyable</li><li>MCP server for your AI agent</li><li>MIT licence, use it anywhere</li><li>Reduced-motion safe</li></ul>
+        <a class="btn" href="#library">Start copying</a>
+      </div>
+      <div class="plan pro rv">
+        <span class="tag">New · v2</span>
+        <h3>Pro v2</h3>
+        <div class="price">$4.99 <small>one time</small></div>
+        <p class="for">For teams shipping real products.</p>
+        <ul><li>Tuning panel for every effect: speed, spring, colours, corners <b class="live">Live</b></li><li>Offline pack: all 172 effects, each a standalone HTML file</li><li>50 UX laws and 40 vibe-code fixes, before and after</li><li>Request the effects you need</li></ul>
+        <a class="btn pri" href="#" data-buy="pro">Get Pro for $4.99</a>
+      </div>
+      <div class="plan rv">
+        <h3>Custom</h3>
+        <div class="price">$249 <small>from</small></div>
+        <p class="for">Motion designed and built for your product.</p>
+        <ul><li>Motion audit of your app or site</li><li>5 custom micro-interactions</li><li>Code your team owns, no library</li><li>Delivered in 7 days</li></ul>
+        <a class="btn" href="#" data-buy="custom">Request a quote</a>
+      </div>
+    </div>
+    <p class="note rv">Want the older pack? <a href="https://misatrangro.gumroad.com/l/motion-shelf-pro" target="_blank" rel="noopener">Pro v1</a> (92 effects) stays free, pay what you want.</p>
+  </div>
+</section>
+
+<section id="faq" style="padding-top:20px">
+  <div class="wrap">
+    <div class="head rv"><div><p class="kick">FAQ</p><h2>Questions</h2></div></div>
+    <div class="faq rv">
+      <details><summary>Is it really free?</summary><p>Yes. Every effect on this page is free under the MIT licence. Pro adds tools and versions on top; nothing here gets locked.</p></details>
+      <details><summary>Can I use it in client work?</summary><p>Yes, in personal, commercial and client projects. Keeping the licence notice in your source is all MIT asks.</p></details>
+      <details><summary>What is MCP?</summary><p>Model Context Protocol lets AI coding tools call outside tools. With Motion Shelf connected, you can say "add a satisfying like button" and your agent finds and pastes a matching effect.</p></details>
+      <details><summary>Which frameworks does it work with?</summary><p>Any. Effects are plain HTML, CSS and a little JavaScript, so they drop into React, Vue, Svelte, plain sites or a CMS. React and Tailwind versions are planned for Pro.</p></details>
+      <details><summary>What about people who get motion sick?</summary><p>Effects are built to respect the reduced-motion setting. This page does too: turn it on and things stay still.</p></details>
+      <details><summary>Which browsers?</summary><p>Current Chrome, Edge, Safari and Firefox. A few newer effects (scroll-driven reveal, auto-height accordion, glass refraction) work fully in Chromium and fall back gracefully elsewhere.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="end">
+  <div class="wrap rv">
+    <h2>Make your product feel alive.</h2>
+    <p class="sub" style="margin:16px auto 0">Start with one effect today. It takes a minute.</p>
+    <div class="cta"><a class="btn pri" href="#library">Browse 172 effects</a><a class="btn" href="#pricing">See pricing</a></div>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>Motion Shelf · MIT licence</span><span>Plain HTML, CSS and JavaScript. No tracking.</span></div></footer>
+<div id="toast" role="status"></div>
+
+<script src="effects.js"></script>
+<script src="trending.js"></script>
+<script src="more.js"></script>
+<script src="fancy.js"></script>
+<script src="app.js"></script>
+<script src="uxlaws.js"></script>
+<script src="ux1.js"></script>
+<script src="ux2.js"></script>
+<script src="ux3.js"></script>
+<script src="ux4.js"></script>
+<script src="ux5.js"></script>
+<script src="vibe0.js"></script>
+<script src="vibe1.js"></script>
+<script src="vibe2.js"></script>
+<script src="vibe3.js"></script>
+<script src="vibe4.js"></script>
+<script src="pro/tuner.js" onerror="this.remove()"></script>
+<script>
+{
+// Fill these in to start selling: checkout link for Pro, contact or booking link for Custom.
+const LINKS={pro:'https://misatrangro.gumroad.com/l/motion-shelf-v2',custom:''};
+
+const E=window.EFFECTS||[];
+const $=s=>document.querySelector(s);
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const toast=t=>{const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(el._h);el._h=setTimeout(()=>el.classList.remove('on'),2000)};
+const copy=(t,ok)=>navigator.clipboard.writeText(t).then(()=>toast(ok),()=>toast('Copy blocked by the browser'));
+$('#fxcss').textContent=E.map(e=>e.css).join('\n');
+const mount=(e,el)=>{el.innerHTML=e.html;if(e.js){try{new Function('root',e.js)(el)}catch(err){console.error(e.id,err)}}};
+const byId=id=>E.find(e=>e.id===id);
+
+// headline: words rise in one by one
+const h1=$('#h1');let wi=0;
+[...h1.childNodes].forEach(n=>{if(n.nodeType===3){const f=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(w=>{if(!w.trim()){f.append(w);return}const s=document.createElement('span');s.className='w';s.style.animationDelay=(wi++*.09)+'s';s.textContent=w;f.append(s)});n.replaceWith(f)}else{n.style.animationDelay=(wi++*.09)+'s, 0s'}});
+
+// hero 3D scene: live effects at different depths, tilting with the pointer
+const hero=$('.hero'),scene=$('#scene'),sbox=scene.parentElement;
+const P=[['confetti',0,110,190,150,.7,-4],['appopen',195,92,220,215,.3,0],['voicewave',410,10,170,195,.6,4],['holo',10,320,290,190,1,-5],['swipestack',370,295,200,225,.85,5],['island',210,14,200,60,1.25,0,1]];
+scene.innerHTML=P.map(([id,x,y,w,h,d,r,bare])=>`<div class="scp${bare?' bare':''}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;--hd:${d};--hr:${r}deg">${bare?'':`<small>${esc(byId(id).name)}</small>`}<div data-m="${id}"></div></div>`).join('');
+scene.querySelectorAll('[data-m]').forEach(el=>mount(byId(el.dataset.m),el));
+requestAnimationFrame(()=>setTimeout(()=>scene.classList.add('in'),350));
+const fit=()=>{const s=Math.min(1,sbox.clientWidth/580);scene.style.scale=s;sbox.style.height=540*s+'px'};fit();addEventListener('resize',fit);
+let heroOn=true,hov=false,mx=-1e4,my=-1e4;new IntersectionObserver(([e])=>heroOn=e.isIntersecting).observe(hero);
+const live=()=>heroOn&&!document.hidden;
+hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;hero.style.setProperty('--mx',mx+'px');hero.style.setProperty('--my',my+'px');if(e.pointerType==='mouse'){hov=true;scene.style.setProperty('--hx',(mx/r.width-.5)*2);scene.style.setProperty('--hy',(my/r.height-.5)*2)}});
+hero.addEventListener('pointerleave',()=>{hov=false;mx=my=-1e4});
+// the scene plays itself: confetti, app launches, the island
+setInterval(()=>{if(live())scene.querySelector('.cnf')?.click()},5200);
+let ai=0;setInterval(()=>{if(!live())return;const w=scene.querySelector('.ao');if(!w)return;if(w.classList.contains('full'))w.querySelector('.ao-w').click();else{const b=w.querySelectorAll('.ao-h button');b[(ai+=5)%b.length].click()}},2300);
+setInterval(()=>{if(live())scene.querySelector('.di')?.click()},3700);
+// dot field: dots swell and scatter around the pointer, a soft wave drifts when idle
+const cv=$('.hero .dots'),cx=cv.getContext('2d'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;let W=0,H=0,pts=[];
+const size=()=>{const d=Math.min(2,devicePixelRatio||1);W=hero.clientWidth;H=hero.clientHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);pts=[];const hr=hero.getBoundingClientRect(),zs=[...hero.querySelectorAll('.pill,h1,.sub,.cta,.stats')].map(n=>{const r=n.getBoundingClientRect();return[r.left-hr.left,r.top-hr.top,r.right-hr.left,r.bottom-hr.top]});
+  // dots fade out behind text: 0 inside a text box, back to full 36px outside it
+  const clear=(x,y)=>zs.reduce((m,[l,t,r,b])=>Math.min(m,Math.min(1,Math.hypot(Math.max(l-x,0,x-r),Math.max(t-y,0,y-b))/36)),1);
+  for(let y=14;y<H;y+=28)for(let x=14;x<W;x+=28){const e=(1-((x-W/2)/(W*.62))**2-((y-H*.4)/(H*.85))**2)*clear(x,y);if(e>0)pts.push([x,y,Math.min(1,e*1.6)])}};size();addEventListener('resize',size);document.fonts&&document.fonts.ready.then(size);setTimeout(size,1200);
+(function draw(t){if(live()||!t){cx.clearRect(0,0,W,H);
+if(!hov){const k=t/1000;scene.style.setProperty('--hx',Math.sin(k*.45)*.35);scene.style.setProperty('--hy',Math.cos(k*.33)*.25)}
+const wx=W*(.5+.42*Math.sin(t/3400)),wy=H*(.45+.3*Math.cos(t/4300));
+for(const [x,y,e] of pts){const dm=Math.hypot(x-mx,y-my),km=Math.max(0,1-dm/170),kw=Math.max(0,1-Math.hypot(x-wx,y-wy)/280)*.45,k=Math.max(km,kw),push=km*km*10,px=dm?x+(x-mx)/dm*push:x,py=dm?y+(y-my)/dm*push:y;
+cx.globalAlpha=e*(.13+k*.85);cx.fillStyle=km>.45?'#ff7a59':k>.18?'#8f99ff':'#8a8fc0';cx.beginPath();cx.arc(px,py,1+k*2.2,0,6.283);cx.fill()}}
+if(!reduce)requestAnimationFrame(draw)})(0);
+
+// stats count up
+document.querySelectorAll('[data-to]').forEach(b=>{const to=+b.dataset.to,dec=+(b.dataset.dec||0),t0=performance.now()+400;(function f(t){const k=Math.max(0,Math.min(1,(t-t0)/1500)),v=to*(1-Math.pow(1-k,3));b.textContent=v.toFixed(dec);if(k<1)requestAnimationFrame(f)})(t0)});
+
+// strip of names
+const names=E.map(e=>`<span>${esc(e.name)}</span>`).join('');$('#strip').innerHTML=names+names;
+
+// library
+const cats=['All',...new Set(E.map(e=>e.cat))];let cat='All',q='';
+const chips=$('#chips');
+chips.innerHTML=cats.map(c=>`<button aria-pressed="${c===cat}" data-c="${c}">${c}</button>`).join('');
+chips.onclick=e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;chips.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));render()};
+$('#q').oninput=e=>{q=e.target.value.trim().toLowerCase();render()};
+const grid=$('#grid');
+const tuneBtn=window.MotionTuner?`<button class="tune" data-a="tune"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Tune</button>`:`<a class="tune" href="${LINKS.pro}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Tune <em>Pro</em></a>`;
+function render(){
+  const list=E.filter(e=>(cat==='All'||e.cat===cat)&&(!q||(e.name+' '+e.cat+' '+e.note).toLowerCase().includes(q)));
+  grid.innerHTML=list.map(e=>`<article class="fx" data-id="${e.id}">
+    <div class="stage"></div>
+    ${tuneBtn}
+    <div class="meta"><span class="cat">${e.cat}</span>${e.isNew?'<span class="new">New</span>':''}<h3>${esc(e.name)}</h3><p>${esc(e.note)}</p></div>
+    <div class="acts"><button class="pri" data-a="copy">Copy code</button><button data-a="prompt">Copy prompt</button><button data-a="view" aria-expanded="false" aria-label="View code">&lt;/&gt;</button></div>
+    <div class="code"><div class="tabs" role="tablist">${['html','css'].concat(e.js?['js']:[]).map((t,i)=>`<button role="tab" aria-selected="${i===0}" data-t="${t}">${t.toUpperCase()}</button>`).join('')}</div><pre><code></code></pre></div>
+  </article>`).join('');
+  list.forEach(e=>{const card=grid.querySelector(`[data-id="${e.id}"]`);mount(e,card.querySelector('.stage'));card.querySelector('code').textContent=e.html});
+  $('#count').textContent=list.length+' effects';
+  $('#empty').hidden=list.length>0;
+}
+const pack=e=>`<!-- ${e.name} -->\n${e.html}\n\n<style>\n${e.css}\n</style>`+(e.js?`\n\n<script>\n{const root=document.currentScript.parentElement;\n${e.js}}\n<\/script>`:'');
+const promptFor=e=>`Add this "${e.name}" micro-interaction to my project. Keep the motion and timing, match my colours, fonts and naming, and respect prefers-reduced-motion.\n\n`+pack(e);
+grid.addEventListener('click',ev=>{
+  const b=ev.target.closest('button');if(!b)return;
+  const card=b.closest('.fx'),e=card&&byId(card.dataset.id);if(!e||!b.closest('.acts,.tabs,.tune'))return;
+  if(b.dataset.a==='tune'){window.MotionTuner.open(e,{mount,pack,copy,prompt:promptFor});return}
+  if(b.dataset.a==='view'){const o=card.classList.toggle('open');b.setAttribute('aria-expanded',o)}
+  else if(b.dataset.a==='copy')copy(pack(e),'Copied “'+e.name+'”');
+  else if(b.dataset.a==='prompt')copy(promptFor(e),'Prompt copied. Paste it to your AI agent');
+  else if(b.dataset.t){card.querySelectorAll('[data-t]').forEach(x=>x.setAttribute('aria-selected',x===b));card.querySelector('code').textContent=e[b.dataset.t]}
+});
+grid.addEventListener('pointermove',e=>{const c=e.target.closest('.fx');if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty('--x',e.clientX-r.left+'px');c.style.setProperty('--y',e.clientY-r.top+'px')});
+render();
+
+// speed
+let rate=1;const sp=()=>document.getAnimations().forEach(a=>a.playbackRate=rate);
+$('#spd').onchange=e=>{rate=+e.target.value;sp()};setInterval(()=>{if(rate!==1)sp()},150);
+
+// copy command, buy buttons
+document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>copy(b.previousElementSibling.textContent,'Command copied'));
+document.querySelectorAll('[data-buy]').forEach(a=>a.onclick=e=>{const u=LINKS[a.dataset.buy];if(u){a.href=u;return}e.preventDefault();toast(a.dataset.buy==='pro'?'Checkout opens soon':'Booking opens soon')});
+
+// terminal demo
+const lines=[['u','Add a satisfying like button to the post card'],['t','motion-shelf · search_effects("like")'],['r','heart · Feedback · Like burst: the heart pops and throws a ring of sparks'],['t','motion-shelf · get_effect("heart")'],['r','<button class="hb"> + CSS + 1 line of JS'],['ok','✓ Added Like burst to PostCard, in your brand red']];
+const term=$('#term');term.innerHTML=lines.map(([c,t])=>`<p class="${c}">${esc(t)}</p>`).join('');
+const ps=[...term.children];let ti=0,started=false;
+const tick=()=>{if(ti<ps.length){ps[ti++].classList.add('on');setTimeout(tick,1000)}else setTimeout(()=>{ps.forEach(p=>p.classList.remove('on'));ti=0;setTimeout(tick,600)},3500)};
+
+// reveal on scroll
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)return;x.target.classList.add('in');io.unobserve(x.target);if(x.target.classList.contains('term')&&!started){started=true;tick()}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+}
+</script>
+</body>
+</html>
