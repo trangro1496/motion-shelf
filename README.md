@@ -37,3 +37,4 @@ MIT
 - [Two Ways Shorts](https://github.com/trangro1496/two-ways-shorts): a Claude skill + Remotion template for faceless split-screen Shorts.
 - [Landing Page Audit](https://github.com/trangro1496/landing-page-audit): a one-file audit for landing pages before you run ads.
 - [Funnel Math](https://github.com/trangro1496/funnel-math): a free spreadsheet from revenue target to leads, ad budget and max CPL.
+- [Objection Flip](https://github.com/trangro1496/objection-flip): a free Claude skill for 30-60 second objection videos.
